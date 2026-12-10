@@ -1,0 +1,19 @@
+<!-- job_tracker/templates/job_tracker/create_application_form.html -->
+{% extends 'job_tracker/base.html' %}
+
+{% block content %}
+<main>
+    <h2>Add a New Application</h2>
+
+    <form action="{% url 'create_application' %}" method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <p>Company not listed? <a href="{% url 'create_company' %}">Add a company</a></p>
+
+        <div>
+            <input type="submit" value="Add Application">
+            <a href="{% url 'application_list' %}">Cancel</a>
+        </div>
+    </form>
+</main>
+{% endblock %}

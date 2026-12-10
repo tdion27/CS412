@@ -1,0 +1,39 @@
+<!-- job_tracker/templates/job_tracker/base.html -->
+{% load static %}
+<html>
+    <head>
+        <title>Job Application Tracker</title>
+        <link rel="stylesheet" href="{% static 'job_tracker_style.css' %}">
+    </head>
+    <body>
+        <header>
+            <h1>Job Application Tracker</h1>
+        </header>
+
+    {% block content %}
+    {% endblock %}
+
+    <footer>
+        {% if request.user.is_authenticated %}
+        <p>Logged in as: {{ request.user.username }}</p>
+        <a href="{% url 'application_list' %}">My Applications</a>
+        <a href="{% url 'create_application' %}">New Application</a>
+        <a href="{% url 'company_list' %}">Companies</a>
+        <a href="{% url 'search_applications' %}">Search</a>
+        <a href="{% url 'graphs' %}">Graphs</a>
+        <a href="{% url 'quote_list' %}">Quotes</a>
+        <a href="{% url 'random_quote' %}">Inspire Me</a>
+        <form action="{% url 'tracker_logout' %}" method="POST" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+        </form>
+        {% else %}
+        <p>Not logged in</p>
+        <a href="{% url 'tracker_login' %}">Log In</a>
+        <a href="{% url 'tracker_register' %}">Register</a>
+        <a href="{% url 'quote_list' %}">Quotes</a>
+        <a href="{% url 'random_quote' %}">Inspire Me</a>
+        {% endif %}
+    </footer>
+    </body>
+</html>

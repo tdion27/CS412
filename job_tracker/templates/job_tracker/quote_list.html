@@ -1,0 +1,17 @@
+<!-- job_tracker/templates/job_tracker/quote_list.html -->
+{% extends 'job_tracker/base.html' %}
+
+{% block content %}
+<main>
+    <h2>Motivational Quotes</h2>
+    {% for q in quotes %}
+        <div>
+            <blockquote>"{{ q.quote_text }}"</blockquote>
+            <p>- {{ q.author }} <small>(shared by {{ q.contributor.username }})</small></p>
+        </div>
+    {% empty %}
+        <p>No quotes have been added yet.</p>
+    {% endfor %}
+    <a href="{% url 'create_quote' %}">Share a Quote</a>
+</main>
+{% endblock %}

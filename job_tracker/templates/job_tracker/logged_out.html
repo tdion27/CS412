@@ -1,0 +1,10 @@
+<!-- job_tracker/templates/job_tracker/logged_out.html -->
+{% extends 'job_tracker/base.html' %}
+
+{% block content %}
+<main>
+    <h2>Logged Out</h2>
+    <p>You have been logged out.</p>
+    <a href="{% url 'tracker_login' %}">Log in</a>
+</main>
+{% endblock %}

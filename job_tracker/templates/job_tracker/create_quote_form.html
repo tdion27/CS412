@@ -1,0 +1,18 @@
+<!-- job_tracker/templates/job_tracker/create_quote_form.html -->
+{% extends 'job_tracker/base.html' %}
+
+{% block content %}
+<main>
+    <h2>Share a Motivational Quote</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div>
+            <input type="submit" value="Share Quote">
+            <a href="{% url 'quote_list' %}">Cancel</a>
+        </div>
+    </form>
+</main>
+{% endblock %}

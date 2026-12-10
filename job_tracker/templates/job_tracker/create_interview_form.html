@@ -1,0 +1,18 @@
+<!-- job_tracker/templates/job_tracker/create_interview_form.html -->
+{% extends 'job_tracker/base.html' %}
+
+{% block content %}
+<main>
+    <h2>Add an Interview for {{ application.job_title }} at {{ application.company.name }}</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div>
+            <input type="submit" value="Add Interview">
+            <a href="{% url 'application_detail' application.pk %}">Cancel</a>
+        </div>
+    </form>
+</main>
+{% endblock %}

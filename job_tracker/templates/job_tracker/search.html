@@ -1,0 +1,15 @@
+<!-- job_tracker/templates/job_tracker/search.html -->
+{% extends 'job_tracker/base.html' %}
+
+{% block content %}
+<main>
+    <h2>Search My Applications</h2>
+    <form action="{% url 'search_applications' %}" method="GET">
+        <input type="text" name="query">
+        <input type="submit" value="Search">
+    </form>
+
+    <br>
+    <a href="{% url 'application_list' %}">Cancel</a>
+</main>
+{% endblock %}

@@ -1,0 +1,17 @@
+<!-- job_tracker/templates/job_tracker/company_list.html -->
+{% extends 'job_tracker/base.html' %}
+
+{% block content %}
+<main>
+    <h2>Companies</h2>
+    {% for c in companies %}
+        <div>
+            <h3><a href="{% url 'company_detail' c.pk %}">{{ c.name }}</a></h3>
+            <p>{{ c.location }}</p>
+        </div>
+    {% empty %}
+        <p>No companies have been added yet.</p>
+    {% endfor %}
+    <a href="{% url 'create_company' %}">Add a Company</a>
+</main>
+{% endblock %}

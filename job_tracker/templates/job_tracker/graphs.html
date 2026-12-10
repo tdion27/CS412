@@ -1,0 +1,23 @@
+<!-- job_tracker/templates/job_tracker/graphs.html -->
+{% extends 'job_tracker/base.html' %}
+
+{% block content %}
+<h2>My Application Graphs</h2>
+
+{% if applications %}
+<div>
+    {{ graph_div_status_bar|safe }}
+</div>
+
+<div>
+    {{ graph_div_status_pie|safe }}
+</div>
+
+<div>
+    {{ graph_div_month|safe }}
+</div>
+{% else %}
+<p>You have not added any applications yet, so there is nothing to graph.</p>
+{% endif %}
+
+{% endblock %}

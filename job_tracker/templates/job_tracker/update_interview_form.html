@@ -1,0 +1,18 @@
+<!-- job_tracker/templates/job_tracker/update_interview_form.html -->
+{% extends 'job_tracker/base.html' %}
+
+{% block content %}
+<main>
+    <h2>Update Interview</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div>
+            <input type="submit" value="Save Changes">
+            <a href="{% url 'application_detail' object.application.pk %}">Cancel</a>
+        </div>
+    </form>
+</main>
+{% endblock %}

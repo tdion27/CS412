@@ -1,0 +1,39 @@
+<!-- job_tracker/templates/job_tracker/application_detail.html -->
+{% extends 'job_tracker/base.html' %}
+
+{% block content %}
+<main>
+    <h2>{{ application.job_title }} at {{ application.company.name }}</h2>
+    <p><strong>Status:</strong> {{ application.status }}</p>
+    <p><strong>Date Applied:</strong> {{ application.date_applied }}</p>
+    {% if application.salary %}
+    <p><strong>Salary:</strong> {{ application.salary }}</p>
+    {% endif %}
+    {% if application.job_posting %}
+    <p><a href="{{ application.job_posting }}">Job Posting</a></p>
+    {% endif %}
+    <p><strong>Notes:</strong> {{ application.notes }}</p>
+
+    <div>
+        <h3>Interviews</h3>
+        {% for interview in application.interviews.all %}
+            <div>
+                <strong>{{ interview.interview_type }}</strong> on {{ interview.interview_date }}
+                {% if interview.interviewer_name %} with {{ interview.interviewer_name }}{% endif %}
+                <br>
+                <small>{{ interview.notes }}</small>
+                <br>
+                <a href="{% url 'update_interview' interview.pk %}">Update</a>
+                <a href="{% url 'delete_interview' interview.pk %}">Delete</a>
+            </div>
+        {% empty %}
+            <p>No interviews yet.</p>
+        {% endfor %}
+        <a href="{% url 'create_interview' application.pk %}">Add an Interview</a>
+    </div>
+
+    <a href="{% url 'update_application' application.pk %}">Update</a>
+    <a href="{% url 'delete_application' application.pk %}">Delete</a>
+    <a href="{% url 'application_list' %}">Back to Applications</a>
+</main>
+{% endblock %}

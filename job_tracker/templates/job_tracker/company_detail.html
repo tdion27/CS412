@@ -1,0 +1,25 @@
+<!-- job_tracker/templates/job_tracker/company_detail.html -->
+{% extends 'job_tracker/base.html' %}
+
+{% block content %}
+<main>
+    <h2>{{ company.name }}</h2>
+    <p><strong>Location:</strong> {{ company.location }}</p>
+    {% if company.website %}
+    <p><a href="{{ company.website }}">Website</a></p>
+    {% endif %}
+
+    <div>
+        <h3>My Applications</h3>
+        {% for a in applications %}
+            <div>
+                <a href="{% url 'application_detail' a.pk %}">{{ a.job_title }}</a> - {{ a.status }}
+            </div>
+        {% empty %}
+            <p>You have not applied to this company yet.</p>
+        {% endfor %}
+    </div>
+
+    <a href="{% url 'company_list' %}">Back to Companies</a>
+</main>
+{% endblock %}

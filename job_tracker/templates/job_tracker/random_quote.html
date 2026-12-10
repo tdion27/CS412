@@ -1,0 +1,16 @@
+<!-- job_tracker/templates/job_tracker/random_quote.html -->
+{% extends 'job_tracker/base.html' %}
+
+{% block content %}
+<main>
+    <h2>Keep Going</h2>
+    {% if quote %}
+        <blockquote>"{{ quote.quote_text }}"</blockquote>
+        <p>- {{ quote.author }} <small>(shared by {{ quote.contributor.username }})</small></p>
+    {% else %}
+        <p>No quotes have been added yet.</p>
+    {% endif %}
+    <a href="{% url 'random_quote' %}">Another One</a>
+    <a href="{% url 'quote_list' %}">All Quotes</a>
+</main>
+{% endblock %}

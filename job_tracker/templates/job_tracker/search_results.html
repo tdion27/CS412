@@ -1,0 +1,18 @@
+<!-- job_tracker/templates/job_tracker/search_results.html -->
+{% extends 'job_tracker/base.html' %}
+
+{% block content %}
+<main>
+    <h2>Search Results for "{{ query }}"</h2>
+    <p><a href="{% url 'search_applications' %}">New Search</a></p>
+    {% for a in applications %}
+        <div>
+            <h3><a href="{% url 'application_detail' a.pk %}">{{ a.job_title }}</a></h3>
+            <p>{{ a.company.name }} - {{ a.status }}</p>
+            <p><small>Applied on: {{ a.date_applied }}</small></p>
+        </div>
+    {% empty %}
+        <p>No applications matched your search.</p>
+    {% endfor %}
+</main>
+{% endblock %}

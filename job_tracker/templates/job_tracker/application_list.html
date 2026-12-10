@@ -1,0 +1,17 @@
+<!-- job_tracker/templates/job_tracker/application_list.html -->
+{% extends 'job_tracker/base.html' %}
+
+{% block content %}
+<main>
+    <h2>My Applications</h2>
+    {% for a in applications %}
+        <div>
+            <h3><a href="{% url 'application_detail' a.pk %}">{{ a.job_title }}</a></h3>
+            <p>{{ a.company.name }} - {{ a.status }}</p>
+            <p><small>Applied on: {{ a.date_applied }}</small></p>
+        </div>
+    {% empty %}
+        <p>You have not added any applications yet.</p>
+    {% endfor %}
+</main>
+{% endblock %}
