@@ -1,5 +1,5 @@
 # File: views.py
-# Author: Thomas Dion (tdion@bu.edu), 12/3/2026
+# Author: Thomas Dion (tdion@bu.edu), 12/2/2026
 # Description: Contains the views for the job_tracker app
 from django.shortcuts import render
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
@@ -16,10 +16,10 @@ import plotly.graph_objs as go
 
 # Create your views here.
 
-#Create a LogIn MixIn with custom properties
+#Create a custom LogIn MixIn
 class CustomLoginRequiredMixin(LoginRequiredMixin):
     def get_login_url(self):
-        '''create the url for the page displayed when a user must log in'''
+        '''create the url for the page displayed when a user has to log in'''
         return reverse('tracker_login')
 
 #Define the logout confirmation view
@@ -28,13 +28,13 @@ class LogoutConfirmationView(TemplateView):
 
 #Define the view to register a new user
 class UserRegistrationView(CreateView):
-    '''A view to show/process the registration form to create a new User.'''
+    '''A view to show/process the registration form to create a new User'''
     template_name = 'job_tracker/register.html'
     form_class = UserCreationForm
     model = User
 
     def get_success_url(self):
-        '''The URL to redirect to after creating a new User.'''
+        '''The URL to redirect to after creating a new User'''
         return reverse('tracker_login')
 
 #Create the List view to display all of the logged in user's applications
@@ -79,7 +79,7 @@ class UpdateApplicationView(CustomLoginRequiredMixin, UpdateView):
     template_name = "job_tracker/update_application_form.html"
 
     def get_queryset(self):
-        '''Only allow the logged in user to update their own applications'''
+        '''Only allow a specific logged in user to update their own applications'''
         return Application.objects.filter(user=self.request.user)
 
     def get_success_url(self):
@@ -183,9 +183,9 @@ class SearchView(CustomLoginRequiredMixin, ListView):
     template_name = 'job_tracker/search_results.html'
 
     def dispatch(self, request, *args, **kwargs):
-        '''Override the default dispatch method to check for the presence of a query'''
+        '''Override the default dispatch method to check for a query'''
         query = self.request.GET.get('query')
-        if not query: #Show the search form
+        if not query: 
             return render(request, 'job_tracker/search.html')
         return super().dispatch(request, *args, **kwargs)
 
@@ -194,7 +194,7 @@ class SearchView(CustomLoginRequiredMixin, ListView):
         query = self.request.GET.get('query')
         applications = Application.objects.filter(user=self.request.user)
 
-        #Ensure that the application can be found based on title, company, status, or notes
+        #We can search for an application based on the job title, company, status, or notes fields
         return (
             applications.filter(job_title__icontains=query) |
             applications.filter(company__name__icontains=query) |

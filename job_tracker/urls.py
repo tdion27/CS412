@@ -1,5 +1,5 @@
 # File: urls.py
-# Author: Thomas Dion (tdion@bu.edu), 12/3/2026
+# Author: Thomas Dion (tdion@bu.edu), 12/2/2026
 # Description: Contains the url paths for the job_tracker app
 
 from django.urls import path
